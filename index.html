@@ -4,105 +4,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <title>Navbar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Cadastro de Informações</title>
 </head>
+
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-ms sticky-top py-3">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow sticky-top py-3">
         <div class="container">
             <a class="navbar-brand" href="#">Sistema</a>
         </div>
     </nav>
 
-    <main class="py-5 bg-light flex-grow-1">
+    <main class="py-5 bg-light min-vh-100">
+
         <div class="container">
-            <h2 class="mb-4">Cadastro de Informações</h2>
 
-            <div class="row g-4 align-items-stretch">
+            <h2 class="mb-4 text-center">Cadastro de Informações</h2>
 
-                <div class="col-lg-7">
-                    <div class="card p-4 shadow-sm">
-                        <h4 class="mb-3">Dados Pessoais</h4>
+            <form id="formCadastro">
 
-                        <div class="mb-3">
-                            <label class="form-label">Nome completo</label>
-                            <input type="text" class="form-control" placeholder="Digite seu nome" required>
+                <div class="row g-4 align-items-stretch">
+
+                    <!-- Dados Pessoais -->
+                    <div class="col-lg-7">
+
+                        <div class="card p-4 shadow-sm h-100">
+
+                            <h4 class="mb-3">Dados Pessoais</h4>
+
+                            <div class="mb-3">
+                                <label class="form-label">Nome completo</label>
+                                <input type="text" class="form-control"
+                                    placeholder="Digite seu nome"
+                                    required minlength="3">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">E-mail</label>
+                                <input type="email" class="form-control"
+                                    placeholder="Digite seu e-mail"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Telefone</label>
+                                <input type="tel" class="form-control"
+                                    id="telefone"
+                                    placeholder="(00) 00000-0000"
+                                    pattern="[0-9() +\-]{10,20}"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Endereço</label>
+                                <input type="text" class="form-control"
+                                    placeholder="Digite seu endereço"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Observações</label>
+                                <textarea class="form-control"
+                                    rows="3"
+                                    placeholder="Digite alguma observação"></textarea>
+                            </div>
+
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">E-mail</label>
-                            <input type="text" class="form-control" placeholder="Digite seu E-mail" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Telefone</label>
-                            <input type="text" class="form-control" placeholder="Digite seu Telefone" required>
-
-                        <div class="mb-3">
-                            <label class="form-label">Endereço</label>
-                            <input type="text" class="form-control" placeholder="Digite seu Endereço" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Observações</label>
-                            <textarea class="form-control" rows="3" placeholder="Digite alguma observação"></textarea>
-                        </div>
-
-                        <button type="button" class="btn btn-primary" onclick="salvarCadastro()">Salvar Cadastro</button>
                     </div>
+
+                    <!-- Informações Adicionais -->
+                    <div class="col-lg-5">
+
+                        <div class="card p-4 shadow-sm h-100">
+
+                            <h4 class="mb-3">Informações Adicionais</h4>
+
+                            <div class="mb-3">
+                                <label class="form-label">Data de nascimento</label>
+                                <input type="date" class="form-control"
+                                    id="dataNascimento"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Cidade</label>
+                                <input type="text" class="form-control"
+                                    id="city"
+                                    placeholder="Digite sua cidade"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Estado</label>
+                                <select class="form-select" id="estado" required>
+                                    <option value="">Selecione o estado</option>
+                                    <option>Tocantins</option>
+                                    <option>São Paulo</option>
+                                    <option>Goiás</option>
+                                    <option>Pará</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="status">
+                                    <option value="Ativo">Ativo</option>
+                                    <option value="Inativo">Inativo</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <div class="col-lg-5">
-                    <div class="card p-4 shadow-sm">
-                        <h4 class="mb-3">Informações Adicionais</h4>
+                <!-- Botões -->
+                <div class="d-flex justify-content-center gap-3 mt-4">
 
-                        <div class="mb-3">
-                            <label class="form-label">Data de nascimento</label>
-                            <input type="date" class="form-control" placeholder="Digite a data" required>
-                        </div>
+                    <button type="button" class="btn btn-primary px-4"
+                        onclick="salvarCadastro()">
+                        Salvar Cadastro
+                    </button>
 
-                        <div class="mb-3">
-                            <label class="form-label">Cidade</label>
-                            <input type="text" class="form-control" placeholder="Digite sua cidade" id="city" required>
-                        </div>
+                    <button type="button" class="btn btn-secondary px-4"
+                        onclick="limparCampos()">
+                        Limpar Campos
+                    </button>
 
-                        <div class="mb-3">
-                            <label class="form-label">Estado</label>
-                            <select class="form-select" required>
-                                <option selected>Selecione o estado</option>
-                                <option>Tocantins</option>
-                                <option>São Paulo</option>
-                                <option>Goiás</option>
-                                <option>Pará</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Status</label>
-                            <select class="form-select">
-                                <option>Ativo</option>
-                                <option>Inativo</option>
-                            </select>
-                        </div>
-
-                        <button type="button" class="btn btn-secondary" onclick="limparCampos()">Limpar Campos</button>                    
-                    </div>
                 </div>
 
-                <form id="formCadastro"><!-- Seus campos de cadastro aqui -->
+            </form>
 
-                </form>
-
-            </div>
         </div>
+
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+
+        // Função para salvar cadastro
         function salvarCadastro() {
+
             const formulario = document.getElementById("formCadastro");
 
             if (!formulario.checkValidity()) {
@@ -110,18 +160,32 @@
                 return;
             }
 
-            alert("Cadastro realizado com sucesso!");
-        }
+            const dataNascimento = document.getElementById("dataNascimento").value;
 
-        function limparCampos() {
-            document.getElementById("formCadastro").reset();
-            cidade = document.getElementById("city").value
-            console.log(cidade)
-            if(cidade == "") {
-                alert("Obrigatório")
+            if (new Date(dataNascimento + "T00:00:00") > new Date()) {
+                alert("A data de nascimento não pode ser futura!");
+                return;
             }
 
+            alert("Cadastro realizado com sucesso!");
+
+            console.log("Nome:", formulario.querySelector('input[type="text"]').value);
+            console.log("Cidade:", document.getElementById("city").value);
         }
+
+
+        // Função para limpar campos
+        function limparCampos() {
+
+            const formulario = document.getElementById("formCadastro");
+
+            formulario.reset();
+
+            alert("Todos os campos foram limpos!");
+
+        }
+
     </script>
+
 </body>
 </html>
